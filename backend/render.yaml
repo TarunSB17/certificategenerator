@@ -1,0 +1,36 @@
+type: web
+name: certificate-generator-backend
+buildCommand: ./mvnw package -DskipTests
+dockerfile: Dockerfile
+env:
+  - key: SPRING_DATASOURCE_URL
+    fromService: certificate-generator-db
+    fromServiceEnvVar: DATABASE_URL
+  - key: SPRING_DATASOURCE_USERNAME
+    fromService: certificate-generator-db
+    fromServiceEnvVar: DATABASE_USERNAME
+  - key: SPRING_DATASOURCE_PASSWORD
+    fromService: certificate-generator-db
+    fromServiceEnvVar: DATABASE_PASSWORD
+  - key: JWT_SECRET
+    value: your-secret-key-here
+  - key: APP_PORT
+    value: 8080
+
+database:
+  name: certificate-generator-db
+  provider: mysql
+  version: 8.0
+  region: ap-south-1
+
+secrets:
+  - name: certificate-generator-db-password
+    value: your-database-password-here
+
+healthCheck:
+  path: /actuator/health
+  interval: 30s
+  timeout: 5s
+  retries: 3
+
+startCommand: java -jar target/certificate-generator-1.0.0.jar

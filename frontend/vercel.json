@@ -1,0 +1,12 @@
+{
+  "build": {
+    "env": {
+      "VITE_API_URL": "@API_URL"
+    }
+  },
+  "env": {
+    "API_URL": "https://certificate-generator-backend.onrender.com"
+  },
+  "framework": "react",
+  "version": 2
+}
